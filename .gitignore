@@ -9,3 +9,7 @@ npm-debug.log*
 .vercel
 next-env.d.ts
 *.tsbuildinfo
+
+# local-only files (never commit)
+recovery-codes.txt
+*.zip
