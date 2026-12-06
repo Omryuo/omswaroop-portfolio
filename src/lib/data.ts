@@ -296,6 +296,44 @@ export const research: Publication[] = [
 
 export const getPublication = (slug: string) => research.find((r) => r.slug === slug);
 
+export type Certification = {
+  code: string;
+  name: string;
+  issuer: string;
+  level: string;
+  earned: string; // display date
+  earnedISO: string; // for <time> and JSON-LD
+  credentialId: string;
+  verifyUrl: string;
+  accent: "crimson" | "violet";
+};
+
+// Newest first.
+export const certifications: Certification[] = [
+  {
+    code: "AZ-900",
+    name: "Microsoft Certified: Azure Fundamentals",
+    issuer: "Microsoft",
+    level: "Fundamentals",
+    earned: "26 Nov 2026",
+    earnedISO: "2026-11-26",
+    credentialId: "B361F98D47BBF05C",
+    verifyUrl: "https://learn.microsoft.com/en-us/users/omswarooptm-7969/credentials/b361f98d47bbf05c",
+    accent: "crimson",
+  },
+  {
+    code: "AI-901",
+    name: "Microsoft Certified: Azure AI Fundamentals",
+    issuer: "Microsoft",
+    level: "Fundamentals",
+    earned: "19 Nov 2026",
+    earnedISO: "2026-11-19",
+    credentialId: "32537EE5B398782E",
+    verifyUrl: "https://learn.microsoft.com/en-us/users/omswarooptm-7969/credentials/32537ee5b398782e",
+    accent: "violet",
+  },
+];
+
 export const skillGroups = [
   {
     key: "security",

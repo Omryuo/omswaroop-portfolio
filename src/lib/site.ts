@@ -1,3 +1,5 @@
+import { certifications } from "./data";
+
 export const site = {
   name: "Omswaroop T M",
   short: "Om",
@@ -28,6 +30,9 @@ export const keywords = [
   "vision transformers",
   "knowledge distillation",
   "IEEE",
+  "Microsoft Azure",
+  "AZ-900",
+  "AI-901",
   "Bengaluru",
   "portfolio",
 ];
@@ -57,6 +62,16 @@ export const personSchema = {
     "Machine Learning",
     "Vision Transformers",
     "Knowledge Distillation",
+    "Microsoft Azure",
   ],
+  hasCredential: certifications.map((c) => ({
+    "@type": "EducationalOccupationalCredential",
+    name: c.name,
+    credentialCategory: "certification",
+    identifier: c.credentialId,
+    dateCreated: c.earnedISO,
+    url: c.verifyUrl,
+    recognizedBy: { "@type": "Organization", name: c.issuer },
+  })),
   sameAs: [site.github, site.linkedin],
 };

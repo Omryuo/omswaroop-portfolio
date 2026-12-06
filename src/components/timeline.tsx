@@ -2,7 +2,7 @@
 
 import { useRef, useState } from "react";
 import { motion, useScroll, useSpring } from "framer-motion";
-import { BookOpen, Shield, Briefcase, Award, GraduationCap, Compass, ExternalLink } from "lucide-react";
+import { BookOpen, Shield, Briefcase, Award, GraduationCap, Compass, ExternalLink, BadgeCheck } from "lucide-react";
 import { SectionHeading } from "./section-heading";
 import { Reveal } from "./reveal";
 
@@ -121,6 +121,23 @@ const milestones: Milestone[] = [
     ],
     tags: ["Computer Science", "Algorithms", "Network Security", "Cryptography"],
     metrics: [{ label: "Specialization", value: "Cyber & AI" }]
+  },
+  {
+    year: "Nov 2026",
+    title: "Microsoft Azure Certifications",
+    subtitle: "AI-901 Azure AI Fundamentals · AZ-900 Azure Fundamentals",
+    icon: BadgeCheck,
+    accent: "violet",
+    description: "Earned two Microsoft certifications in Azure cloud and AI fundamentals, backing hands-on cloud security work with verified knowledge of Azure services, governance, and AI workloads.",
+    detailPoints: [
+      "AI-901 Azure AI Fundamentals: AI workloads, machine learning, computer vision, NLP and generative AI on Azure (19 Nov 2026).",
+      "AZ-900 Azure Fundamentals: cloud concepts, core Azure services, security, identity, governance and compliance (26 Nov 2026).",
+      "Both credentials are verifiable on Microsoft Learn."
+    ],
+    tags: ["Microsoft Azure", "AZ-900", "AI-901", "Cloud Security", "Azure AI"],
+    link: "/#certifications",
+    linkLabel: "View Certifications",
+    metrics: [{ label: "Certifications", value: "2" }, { label: "Issuer", value: "Microsoft" }]
   },
   {
     year: "Now → Beyond",
@@ -267,8 +284,9 @@ export function Timeline() {
                         {milestone.link && (
                           <a
                             href={milestone.link}
-                            target="_blank"
-                            rel="noopener noreferrer"
+                            {...(milestone.link.startsWith("http")
+                              ? { target: "_blank", rel: "noopener noreferrer" }
+                              : {})}
                             className={`inline-flex items-center gap-1 font-mono text-[10px] uppercase tracking-wider ${accentText} hover:text-white transition-colors pt-1`}
                           >
                             {milestone.linkLabel || "View Source"} <ExternalLink className="h-3 w-3" />

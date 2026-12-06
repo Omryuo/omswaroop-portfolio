@@ -12,6 +12,7 @@ const links = [
   { label: "Research", href: "/research" },
   { label: "Blog", href: "/blog" },
   { label: "Skills", href: "/#skills" },
+  { label: "Certs", href: "/#certifications" },
 ];
 
 export function Nav() {
