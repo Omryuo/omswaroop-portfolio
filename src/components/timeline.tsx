@@ -66,29 +66,14 @@ const milestones: Milestone[] = [
     subtitle: "Cybersecurity Analyst Apprentice · KPMG Global Services (Advisory)",
     icon: Briefcase,
     accent: "violet",
-    description: "Completed intensive 6-month managed detection and response (MDR) apprenticeship in Bengaluru, mastering SIEM operations, CASB implementation, alert analysis, and threat intelligence.",
+    description: "Six-month managed detection and response (MDR) apprenticeship in Bengaluru, combining KPMG's structured SOC training with squad work on a CASB implementation.",
     detailPoints: [
-      "Completed hands-on Splunk SIEM training for log querying, triage, and alarm engineering.",
-      "Contributed to enterprise Cloud Access Security Broker (CASB) control implementation.",
-      "Conducted analysis on suspicious network headers, DNS requests, and email logs."
+      "Completed KPMG's SOC training: security-operations fundamentals, threat-intelligence tools, email-header analysis and SIEM (Splunk).",
+      "Worked within a squad on a Cloud Access Security Broker (CASB) implementation.",
+      "Built core networking and security-operations skills through hands-on exercises and mentorship in the MDR practice."
     ],
-    tags: ["Splunk SIEM", "CASB Controls", "Threat Intelligence", "Incident Response"],
+    tags: ["Splunk SIEM", "CASB Controls", "Threat Intelligence", "Email-Header Analysis"],
     metrics: [{ label: "Status", value: "Completed" }, { label: "Duration", value: "6 Months" }]
-  },
-  {
-    year: "Jul 2026 – Present",
-    title: "Full-Time Conversion → Cyber MDR Analyst",
-    subtitle: "Analyst · KPMG Global Services (Advisory Service Line)",
-    icon: Shield,
-    accent: "crimson",
-    description: "Converted 6-month apprenticeship into a full-time Analyst role within the Advisory service line at KPMG Global Services, operating as a Cyber MDR Analyst driving SOC threat detection and enterprise security operations.",
-    detailPoints: [
-      "Promoted to full-time Cyber MDR Analyst in Advisory following outstanding performance during apprenticeship.",
-      "Executing threat detection engineering, security log monitoring, and incident triage in enterprise environments.",
-      "Driving cloud security controls, SIEM alert rule tuning, and automated response playbooks."
-    ],
-    tags: ["KPMG Global Services", "Advisory", "Cyber MDR Analyst", "Full-Time Role", "SecOps"],
-    metrics: [{ label: "Role", value: "Analyst" }, { label: "Service Line", value: "Advisory" }, { label: "Status", value: "Full-Time" }]
   },
   {
     year: "2026",
@@ -113,28 +98,41 @@ const milestones: Milestone[] = [
     subtitle: "Computer Science & Engineering",
     icon: GraduationCap,
     accent: "violet",
-    description: "Graduated with a Bachelor of Technology degree in Computer Science, solidifying core concepts in cryptography, database design, operating systems, and computer networks.",
+    description: "B.Tech in Computer Science & Engineering from Jain University, Bengaluru, with coursework in cryptography, database design, operating systems, and computer networks.",
     detailPoints: [
-      "Rigorous theoretical coursework covering distributed architectures and cryptographic protocols.",
-      "Maintained strong academic standing while executing peer-reviewed research.",
-      "Led student security circles in threat modeling and secure programming practices."
+      "Graduated with a CGPA of 8.7.",
+      "Published two peer-reviewed IEEE papers: CISCT 2023 and IECCT 2026 (first author).",
+      "Built an AI-assisted SOC platform with Wazuh, TheHive and OpenSearch."
     ],
     tags: ["Computer Science", "Algorithms", "Network Security", "Cryptography"],
-    metrics: [{ label: "Specialization", value: "Cyber & AI" }]
+    metrics: [{ label: "CGPA", value: "8.7" }]
+  },
+  {
+    year: "Jul 2026 – Present",
+    title: "Full-Time Conversion → Cyber MDR Analyst",
+    subtitle: "Analyst · KPMG Global Services (Advisory Service Line)",
+    icon: Shield,
+    accent: "crimson",
+    description: "Moved from the apprenticeship into a full-time Analyst role in the Advisory service line, working on platform operations within the Cyber MDR team.",
+    detailPoints: [
+      "Platform operations across SIEM, Microsoft Defender for Endpoint (MDE), CASB and Office 365 within the Cyber MDR team.",
+      "Short third-party risk management (TPRM) engagement: data collection and ingestion for TPRM software."
+    ],
+    tags: ["Platform Operations", "SIEM", "Defender for Endpoint", "CASB", "Office 365", "TPRM"],
+    metrics: [{ label: "Role", value: "Analyst" }, { label: "Service Line", value: "Advisory" }, { label: "Status", value: "Full-Time" }]
   },
   {
     year: "Now → Beyond",
     title: "Engineering the Future",
-    subtitle: "Next-Gen Intelligent Systems",
+    subtitle: "Security Operations Meets AI",
     icon: Compass,
     accent: "crimson",
-    description: "Continuing to engineer secure, resilient, and intelligent systems. Focused on model robustness, cloud automation, and detection engineering at scale.",
+    description: "Going deeper on both sides of my work: security operations on Microsoft platforms, and applied AI that helps analysts triage faster.",
     detailPoints: [
-      "Stress-testing architectures against telemetry corruption and adversarial input feeds.",
-      "Developing automated security response playbooks and cloud detection utilities.",
-      "Exploring zero-trust identity integrations for distributed serverless architectures."
+      "Earned Microsoft SC-200 (Security Operations Analyst) and SC-401 (Information Security Administrator) in December 2026.",
+      "Added Azure Fundamentals (AZ-900) and Azure AI Fundamentals (AI-901) in November 2026."
     ],
-    tags: ["AI Robustness", "Cloud Security", "SecOps Automation", "Future Systems"],
+    tags: ["Security Operations", "Cloud Security", "Applied AI"],
     metrics: [{ label: "Vision", value: "Secure AI" }]
   }
 ];
@@ -164,7 +162,7 @@ export function Timeline() {
       <Reveal>
         <div className="mb-16 max-w-2xl">
           <h3 className="font-display text-xl font-medium tracking-tight text-ink sm:text-2xl">
-            Engineering the Future
+            From IEEE Research to Security Operations
           </h3>
           <p className="mt-3 text-[15px] leading-relaxed text-muted">
             Continuing to build secure, intelligent systems at the intersection of cybersecurity, cloud, and AI. Explore the key milestones representing research publications, platform engineering, and enterprise operations.

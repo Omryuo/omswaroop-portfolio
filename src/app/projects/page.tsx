@@ -36,7 +36,7 @@ export default function ProjectsIndex() {
           </p>
         </div>
       </Reveal>
-      <div className="grid gap-5 sm:grid-cols-2">
+      <div className="grid gap-5 lg:grid-cols-3">
         {projects.map((p, i) => (
           <Reveal key={p.slug} delay={i * 0.05}>
             <ProjectCard p={p} />

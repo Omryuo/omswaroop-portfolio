@@ -3,12 +3,12 @@ import { certifications } from "./certifications";
 export const site = {
   name: "Omswaroop T M",
   short: "Om",
-  role: "Cyber MDR Analyst · KPMG Global Services (Advisory)",
+  role: "Cyber MDR Analyst @ KPMG",
   // TODO: change to your real hosted URL (e.g. https://omswaroop.dev)
   url: "https://omswaroop.vercel.app",
   description:
     "SOC & Detection Engineering meets AI/ML security research. Cyber MDR Analyst in Advisory at KPMG Global Services, B.Tech CSE graduate, IEEE-published author.",
-  email: "juug22btech52467@gmail.com",
+  email: "omryuo414@gmail.com",
   phone: "+91 9141017664",
   location: "Bengaluru, India",
   github: "https://github.com/Omryuo",
@@ -39,7 +39,8 @@ export const personSchema = {
   "@type": "Person",
   name: site.name,
   alternateName: site.short,
-  jobTitle: site.role,
+  jobTitle: "Cyber MDR Analyst",
+  worksFor: { "@type": "Organization", name: "KPMG Global Services" },
   url: site.url,
   email: `mailto:${site.email}`,
   telephone: site.phone.replace(/\s/g, ""),

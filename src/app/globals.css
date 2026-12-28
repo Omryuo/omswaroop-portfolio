@@ -1,6 +1,5 @@
 @import "tailwindcss";
 @source "../**/*.{ts,tsx}";
-@plugin "@tailwindcss/typography";
 
 @theme {
   --color-bg: #070708;
@@ -275,19 +274,12 @@ body {
   .btn-outline:not(:disabled):active { background-color: rgba(185, 133, 255, 0.14); }
   .btn-ghost { color: var(--color-muted); }
   .btn-ghost:not(:disabled):active { background-color: rgba(255, 255, 255, 0.1); }
-  .btn-danger {
-    border-color: rgba(255, 35, 66, 0.25);
-    background-color: var(--color-surface);
-    color: var(--color-crimson-bright);
-  }
-  .btn-danger:not(:disabled):active { background-color: rgba(255, 35, 66, 0.3); }
 
   /* Touch screens keep :hover stuck after a tap, so only real pointers get it. */
   @media (hover: hover) {
     .btn-primary:not(:disabled):hover { translate: 0 -2px; filter: brightness(1.08); }
     .btn-outline:not(:disabled):hover { border-color: var(--color-violet-bright); color: var(--color-violet-bright); }
     .btn-ghost:not(:disabled):hover { background-color: rgba(255, 255, 255, 0.05); color: var(--color-ink); }
-    .btn-danger:not(:disabled):hover { background-color: rgba(255, 35, 66, 0.15); color: #fff; }
   }
 }
 @media (prefers-reduced-motion: reduce) {

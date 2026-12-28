@@ -119,49 +119,6 @@ export const projects: Project[] = [
     },
   },
   {
-    slug: "telemetry-robustness",
-    title: "Telemetry Corruption Robustness Study",
-    category: "ML Robustness · Formula 1",
-    year: "2026",
-    summary:
-      "A full data and experimentation pipeline built from scratch on real Formula 1 telemetry (FastF1) with systematic corruption scenarios — showing that models with strong clean-data performance can fail under structured sensor corruption, across four model architectures.",
-    tags: ["Python", "FastF1", "XGBoost", "LSTM", "Transformers"],
-    links: [{ label: "GitHub", href: "https://github.com/Omryuo" }],
-    accent: "crimson",
-    study: {
-      tagline: "When clean accuracy lies: stress-testing four models against corrupted Formula 1 telemetry.",
-      context: "Research project · 2026 · Python · FastF1",
-      problem:
-        "Model selection usually rewards whatever scores best on clean data. But real sensor streams drift, drop samples, and corrupt — and a model that wins on pristine data isn't guaranteed to stay best when the inputs degrade. I wanted to test that assumption directly with real, messy telemetry.",
-      approach:
-        "I built the full pipeline from scratch on real Formula 1 telemetry pulled through the FastF1 API, then designed systematic, structured corruption scenarios to simulate sensor failure. Four model architectures were trained and compared not just on clean accuracy but on how their performance held up — and how they failed — as corruption increased.",
-      highlights: [
-        "Engineered the entire data and experimentation pipeline from scratch.",
-        "Sourced real telemetry via the FastF1 API rather than synthetic data.",
-        "Designed structured corruption scenarios to model realistic sensor failure.",
-        "Compared failure behavior across four architectures — clean-data leaders did not stay ahead under corruption.",
-      ],
-      metrics: [
-        { value: "4", label: "Architectures compared" },
-        { value: "FastF1", label: "Real telemetry" },
-        { value: "Clean ≠ Robust", label: "Key finding" },
-      ],
-      diagram: {
-        title: "Pipeline",
-        stages: [
-          { label: "FastF1 Telemetry", sub: "real F1 data" },
-          { label: "Clean Baseline", sub: "train / eval" },
-          { label: "Structured Corruption", sub: "sensor failure", highlight: true },
-          { label: "4 Models", sub: "XGBoost · RF · LSTM · Transformer" },
-          { label: "Robustness Ranking", sub: "failure behavior" },
-        ],
-      },
-      stack: ["Python", "FastF1", "XGBoost", "scikit-learn", "LSTM", "Transformers", "pandas"],
-      outcome:
-        "The study makes a concrete case that clean-data leaderboards can mislead: the strongest model on pristine inputs was not the most robust once telemetry was corrupted. It argues for evaluating models on robustness, not just headline accuracy.",
-    },
-  },
-  {
     slug: "soil-nutrient",
     title: "Soil Nutrient Analysis",
     category: "Applied ML · IEEE",
@@ -170,7 +127,7 @@ export const projects: Project[] = [
       "An applied-ML study comparing Naïve Bayes, JRip and J48 for soil-nutrient prediction — up to 100% accuracy in certain cases and JRip at 99.71% — proposing hybrid models and IoT integration. First peer-reviewed paper.",
     tags: ["Machine Learning", "Naïve Bayes", "J48", "Data Analysis"],
     links: [{ label: "DOI", href: "https://doi.org/10.1109/CISCT57197.2023.10351370" }],
-    accent: "violet",
+    accent: "crimson",
     study: {
       tagline: "Comparing classical ML for soil-nutrient prediction — and where it points next.",
       context: "Co-authored · IEEE CISCT 2023 · Published",
@@ -207,33 +164,6 @@ export const projects: Project[] = [
 ];
 
 export const getProject = (slug: string) => projects.find((p) => p.slug === slug);
-
-export const experience = [
-  {
-    org: "KPMG Global Services (Advisory)",
-    role: "Analyst — Cyber MDR",
-    badge: "Full-Time Role",
-    period: "Jul 2026 – Present",
-    location: "Bengaluru, India",
-    points: [
-      "Converted 6-month Cyber MDR apprenticeship into a full-time Analyst position within the Advisory service line at KPMG Global Services.",
-      "Execute SOC threat detection, incident triage, and security log monitoring across enterprise client environments.",
-      "Collaborate on detection engineering, SIEM rule tuning, and cloud security architecture.",
-    ],
-  },
-  {
-    org: "KPMG Global Services (Advisory)",
-    role: "Cybersecurity Analyst Apprentice — Cyber MDR",
-    badge: "Apprenticeship (Completed)",
-    period: "Jan 2026 – Jun 2026",
-    location: "Bengaluru, India",
-    points: [
-      "Completed KPMG's structured SOC training across security-operations fundamentals, threat-intelligence tools, email-header analysis and SIEM (Splunk).",
-      "Worked within a squad on a Cloud Access Security Broker (CASB) implementation, building familiarity with cloud security controls and enterprise security architecture.",
-      "Strengthened core networking and security-operations knowledge through hands-on exercises and mentorship within the MDR practice.",
-    ],
-  },
-];
 
 export type Publication = {
   slug: string;
@@ -300,7 +230,7 @@ export const skillGroups = [
   {
     key: "security",
     label: "Security & SecOps",
-    items: ["Splunk (SIEM)", "Wazuh", "OpenSearch", "TheHive", "CASB", "Threat Intel", "Email-Header Analysis", "Alert Triage & IR"],
+    items: ["Splunk (SIEM)", "Wazuh", "OpenSearch", "TheHive", "Microsoft Defender for Endpoint", "Microsoft 365 Security", "CASB", "TPRM", "Threat Intel", "Email-Header Analysis", "Alert Triage & IR"],
   },
   { key: "cloud", label: "Cloud", items: ["Microsoft Azure", "AWS"] },
   { key: "languages", label: "Languages", items: ["Python", "Java", "JavaScript", "SQL"] },

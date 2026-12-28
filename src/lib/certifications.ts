@@ -11,7 +11,7 @@ export type Certification = {
   expires?: string;
   credentialId: string;
   verifyUrl: string;
-  /** Skills the issuer lists on the credential page. */
+  /** Based on the skills the issuer lists on the credential page. */
   skills: string[];
 };
 
@@ -75,7 +75,7 @@ export const certifications: Certification[] = [
     verifyUrl: "https://learn.microsoft.com/en-us/users/omswarooptm-7969/credentials/32537ee5b398782e",
     skills: [
       "Identify AI concepts and capabilities",
-      "Implement AI solutions with Microsoft Foundry",
+      "Describe AI solutions with Microsoft Foundry",
     ],
   },
 ];

@@ -9,7 +9,7 @@ export function FeaturedProjects() {
   return (
     <section id="projects" className="mx-auto max-w-6xl px-6 py-24">
       <SectionHeading num="02" label="Selected work" title="Featured projects" />
-      <div className="grid gap-5 sm:grid-cols-2">
+      <div className="grid gap-5 lg:grid-cols-3">
         {projects.map((p, i) => (
           <Reveal key={p.slug} delay={i * 0.05}>
             <ProjectCard p={p} />

@@ -24,8 +24,8 @@ Push to GitHub and import the repo at https://vercel.com/new — zero config.
 
 ## What to edit
 
-- **Content** lives in `src/lib/data.ts` (projects, experience, research, skills)
-  and `src/lib/site.ts` (name, links, email, etc.). Change these, not the components.
+- **Content** lives in `src/lib/data.ts` (projects, research, skills),
+  `src/components/timeline.tsx` (experience) and `src/lib/site.ts` (name, links, email, etc.). Change these, not the components.
 - **Your hosted URL**: set `site.url` in `src/lib/site.ts` (used for canonical,
   Open Graph, and the Person schema).
 - **Share image**: add `public/og-image.png` (1200×630) so LinkedIn/Discord/X
@@ -55,28 +55,20 @@ citation, DOI link, prev/next, and per-page SEO. Nav "Research" now points to `/
 > Author lists and page numbers in the generated BibTeX/citations are best-effort — verify
 > them against the official IEEE Xplore record. Edit them in `src/lib/data.ts`.
 
-**Phase 4** — Four things:
+**Phase 4** — Three things:
 
-- **MDX blog** at `/blog` and `/blog/[slug]`. Posts are `.mdx` files in
-  `src/content/blog/` with frontmatter (`title`, `date`, `excerpt`, `tags`); the index
-  and reading time are derived automatically. Two starter posts are included.
 - **Contact form** in the contact section. By default it opens the visitor's email
   client (works with zero setup). Set `NEXT_PUBLIC_FORMSPREE_ID` (see `.env.example`)
   to make it submit asynchronously via Formspree instead.
 - **Analytics** via `@vercel/analytics` — active automatically once deployed on Vercel.
-- **Dynamic OG images** generated per page with `next/og` for `/projects/[slug]`,
-  `/research/[slug]` and `/blog/[slug]`. Index/home pages use the static
+- **Dynamic OG images** generated per page with `next/og` for `/projects/[slug]`
+  and `/research/[slug]`. Index/home pages use the static
   `public/og-image.png`. Fonts are bundled in `src/og-fonts/` so the build works offline.
 
-> The two starter blog posts are drafts written from your domain — **review, edit and
-> make them your voice before publishing.** Delete the files in `src/content/blog/` you
-> don't want.
-
-**Phase 5** — Interactive visual elements and live administrative tools:
+**Phase 5** — Interactive visual elements:
 
 - **Enhanced Dynamic Canvas Background**: Replaced the static background grid with an interactive grid of dots. The dots warp physically towards the cursor (using liquid interpolation) and shift color from violet to crimson on hover. Clicking anywhere on the screen triggers a circular wave propagation ripple across the grid.
 - **Security Threat Detection Hero Graph**: Redesigned the hero visualization to simulate a live detection pipeline. Features packet tracer trails, rotating gateway rings, and simulated threat actors triggering alerts (e.g., `[BLOCKED: SQL_INJECTION]`) with expanding red shockwaves on the target nodes.
-- **Passcode-Secured Blog CRUD**: Added a client dashboard on the `/blog` page allowing authors to write new blog posts via a form modal, and delete existing posts via trash overlay icons. The filesystem writes/deletes are executed via Next.js Server Actions on disk (secured with a default passcode `"admin123"`, customizable via `ADMIN_PASSCODE` environment variable).
 
 ## Possible next steps
 
@@ -94,15 +86,11 @@ citation, DOI link, prev/next, and per-page SEO. Nav "Research" now points to `/
 
 1. `npm install`
 2. Set environment variables (see `.env.example`):
-   - `ADMIN_PASSCODE` — **required in production**; the blog editor is fail-closed without it.
-   - For blog editing on a **serverless host (Vercel)**, also set `GITHUB_TOKEN`, `GITHUB_REPO`, `GITHUB_BRANCH` — the editor then commits posts to your repo and they go live on the next deploy.
    - `NEXT_PUBLIC_FORMSPREE_ID` (optional) for the async contact form.
 3. Set `site.url` in `src/lib/site.ts` to your real domain (drives canonical + OG + JSON-LD).
 4. Deploy:
-   - **Vercel** — import the repo, add the env vars above. (Live blog editing needs the GitHub vars here since Vercel's filesystem is read-only.)
-   - **Node host (Render / Railway / Fly / VPS)** — `npm run build && npm start`. Blog editing writes to the local disk; no GitHub vars needed.
-
-The blog admin bar shows which storage mode is active (GitHub-backed vs filesystem), so you always know whether live edits will persist.
+   - **Vercel** — import the repo, add the env vars above.
+   - **Node host (Render / Railway / Fly / VPS)** — `npm run build && npm start`.
 
 ## License
 

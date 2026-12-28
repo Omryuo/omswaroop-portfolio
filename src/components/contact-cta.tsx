@@ -15,7 +15,7 @@ export function ContactCta() {
               together.
             </h2>
             <p className="mt-5 max-w-md text-muted">
-              Open to roles in cybersecurity, AI/ML and software engineering — in India or abroad.
+              Happy to talk security operations, AI security research or a project worth collaborating on.
               Drop a note and I&apos;ll get back to you.
             </p>
             <div className="mt-8 flex flex-col gap-3 font-mono text-sm">

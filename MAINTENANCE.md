@@ -1,8 +1,8 @@
 # Maintaining this portfolio
 
 A practical guide for updating the site after it's deployed. It's built with
-**Next.js 15 (App Router), React 19, TypeScript, Tailwind v4, Framer Motion**, and an
-**MDX** blog, deployed on **Vercel**.
+**Next.js 15 (App Router), React 19, TypeScript, Tailwind v4, Framer Motion**,
+deployed on **Vercel**.
 
 ---
 
@@ -55,38 +55,6 @@ Note: the timeline section carries `id="experience"`, so the nav's "Experience" 
 
 ---
 
-## Blog
-
-**Option A — in the site (easiest for quick posts):**
-Go to `/blog` → **Manage** → enter your `ADMIN_PASSCODE` → add or delete posts. The admin
-bar shows which storage mode is active (see below).
-
-**Option B — by hand (best for longer posts):**
-Create a file `src/content/blog/<slug>.mdx` with frontmatter, then commit and push:
-
-```mdx
----
-title: "Your Post Title"
-date: "2026-07-02"
-excerpt: "One-line summary used on the blog index and share cards."
-tags: ["Detection Engineering", "SOC"]
----
-
-Write the post body in Markdown / MDX here.
-```
-
-The index, reading time, and per-post share image are generated automatically.
-
-**Storage modes:**
-- **Filesystem** (default): the Manage editor writes `.mdx` to disk. Works locally and on
-  Node hosts with a persistent disk (Render, Railway, Fly, a VPS). It does **not** persist
-  on serverless hosts like Vercel.
-- **GitHub** (when `GITHUB_TOKEN` + `GITHUB_REPO` are set): the editor commits the `.mdx`
-  to your repo via the GitHub API. The post goes live on the auto-triggered redeploy
-  (about a minute). This is the mode to use if you edit posts on Vercel.
-
----
-
 ## Environment variables
 
 Set these in Vercel → Project → Settings → Environment Variables (Production), or in a
@@ -94,16 +62,9 @@ local `.env` file for development. See `.env.example` for the full notes.
 
 | Variable | Required? | Purpose |
 | --- | --- | --- |
-| `ADMIN_PASSCODE` | **Yes in production** | Unlocks the blog Manage editor. If unset in production, the editor is fail-closed (disabled). Dev falls back to `admin123`. |
-| `GITHUB_TOKEN` | Optional | Fine-grained PAT (Contents: Read and write, this repo only) — enables live blog editing on serverless. |
-| `GITHUB_REPO` | Optional | `owner/repo`, e.g. `Omryuo/omswaroop-portfolio`. |
-| `GITHUB_BRANCH` | Optional | Usually `main`. |
 | `NEXT_PUBLIC_FORMSPREE_ID` | Optional | Makes the contact form submit asynchronously; without it, it opens the visitor's email client. |
 
-Two rules that trip people up:
-- Server-only variables have **no** `NEXT_PUBLIC_` prefix (e.g. `GITHUB_TOKEN`). Only
-  browser-exposed variables use it (e.g. `NEXT_PUBLIC_FORMSPREE_ID`).
-- After adding or changing any env var on Vercel, you must **redeploy** for it to apply.
+After adding or changing any env var on Vercel, you must **redeploy** for it to apply.
 
 ---
 
@@ -127,8 +88,6 @@ build before pushing.
 | Symptom | Fix |
 | --- | --- |
 | Vercel deploy fails | Run `npm run build` locally and read the error; fix, then push again. |
-| Blog edit says "not found" or doesn't persist on Vercel | Set `GITHUB_TOKEN` + `GITHUB_REPO` (serverless can't write to disk). |
-| Manage editor is locked in production | Set `ADMIN_PASSCODE` in Vercel and redeploy. |
 | Wrong link/image when sharing on LinkedIn | Set `site.url` in `src/lib/site.ts` to the live domain, then redeploy. |
 | Contact form opens an email client instead of submitting | That's the fallback — set `NEXT_PUBLIC_FORMSPREE_ID` to enable async submit. |
 
@@ -145,14 +104,11 @@ src/
     projects/                /projects and /projects/[slug]
     research/                /research and /research/[slug]
     certifications/          /certifications (the home page shows tiles linking here)
-    blog/                    /blog, /blog/[slug], actions.ts (create/delete)
-  components/                Hero, timeline, cards, blog-manager, virtual-list, button, etc.
-  content/blog/*.mdx         Blog posts
+  components/                Hero, timeline, cards, button, etc.
   lib/
     data.ts                  Projects, research, skills
     certifications.ts        Certifications (shown in the order listed) and expiry logic
     site.ts                  Identity, links, site.url
-    blog.ts                  Reads posts from disk
     og.tsx                   Dynamic OG image card
   og-fonts/                  Fonts bundled for OG generation
 public/                      Resume PDF, og-image.png, static assets
