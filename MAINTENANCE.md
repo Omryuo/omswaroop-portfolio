@@ -44,7 +44,7 @@ Almost every content change is a small edit to one of these:
 | Skills | `src/lib/data.ts` → `skillGroups` |
 | Certifications (after a renewal, update `expires`) | `src/lib/certifications.ts` |
 | Timeline milestones | `src/components/timeline.tsx` → the `milestones` array (inline at the top) |
-| Name, role, email, social links, resume path | `src/lib/site.ts` |
+| Name, role, email, social links, resume path, contact form ID | `src/lib/site.ts` |
 | Resume PDF | replace `public/Omswaroop_TM_Resume.pdf` (keep the filename) |
 | Colors, fonts, spacing tokens | `src/app/globals.css` → the `@theme` block |
 | Share/preview image | replace `public/og-image.png` (1200×630) |
@@ -62,7 +62,7 @@ local `.env` file for development. See `.env.example` for the full notes.
 
 | Variable | Required? | Purpose |
 | --- | --- | --- |
-| `NEXT_PUBLIC_FORMSPREE_ID` | Optional | Makes the contact form submit asynchronously; without it, it opens the visitor's email client. |
+| `NEXT_PUBLIC_FORMSPREE_ID` | Optional | Overrides the contact form's Formspree ID (`formspreeId` in `src/lib/site.ts`). |
 
 After adding or changing any env var on Vercel, you must **redeploy** for it to apply.
 
@@ -89,7 +89,8 @@ build before pushing.
 | --- | --- |
 | Vercel deploy fails | Run `npm run build` locally and read the error; fix, then push again. |
 | Wrong link/image when sharing on LinkedIn | Set `site.url` in `src/lib/site.ts` to the live domain, then redeploy. |
-| Contact form opens an email client instead of submitting | That's the fallback — set `NEXT_PUBLIC_FORMSPREE_ID` to enable async submit. |
+| Contact form shows "Something went wrong" | Check the form at formspree.io: the monthly limit, spam settings, or whether it was deleted. |
+| Contact form opens an email client instead of submitting | That's the fallback — set `formspreeId` in `src/lib/site.ts`. |
 
 ---
 

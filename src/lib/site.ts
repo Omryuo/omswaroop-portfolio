@@ -14,6 +14,8 @@ export const site = {
   github: "https://github.com/Omryuo",
   linkedin: "https://www.linkedin.com/in/omee-414-/",
   resume: "/Omswaroop_TM_Resume.pdf",
+  // Contact form ID from formspree.io (public, not a secret). The env var overrides it.
+  formspreeId: process.env.NEXT_PUBLIC_FORMSPREE_ID || "myejojeq",
 } as const;
 
 export const keywords = [

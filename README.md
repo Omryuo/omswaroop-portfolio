@@ -57,9 +57,8 @@ citation, DOI link, prev/next, and per-page SEO. Nav "Research" now points to `/
 
 **Phase 4** — Three things:
 
-- **Contact form** in the contact section. By default it opens the visitor's email
-  client (works with zero setup). Set `NEXT_PUBLIC_FORMSPREE_ID` (see `.env.example`)
-  to make it submit asynchronously via Formspree instead.
+- **Contact form** in the contact section. It sends messages through Formspree, using
+  `formspreeId` in `src/lib/site.ts`. Without an ID it opens the visitor's email client.
 - **Analytics** via `@vercel/analytics` — active automatically once deployed on Vercel.
 - **Dynamic OG images** generated per page with `next/og` for `/projects/[slug]`
   and `/research/[slug]`. Index/home pages use the static
@@ -86,7 +85,7 @@ citation, DOI link, prev/next, and per-page SEO. Nav "Research" now points to `/
 
 1. `npm install`
 2. Set environment variables (see `.env.example`):
-   - `NEXT_PUBLIC_FORMSPREE_ID` (optional) for the async contact form.
+   - `NEXT_PUBLIC_FORMSPREE_ID` (optional) to override the contact form ID in `src/lib/site.ts`.
 3. Set `site.url` in `src/lib/site.ts` to your real domain (drives canonical + OG + JSON-LD).
 4. Deploy:
    - **Vercel** — import the repo, add the env vars above.

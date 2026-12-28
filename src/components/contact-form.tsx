@@ -21,8 +21,6 @@ export function ContactForm() {
   const [status, setStatus] = useState<Status>("idle");
   const [error, setError] = useState("");
 
-  const formspreeId = process.env.NEXT_PUBLIC_FORMSPREE_ID;
-
   const onSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setError("");
@@ -38,8 +36,8 @@ export function ContactForm() {
       return;
     }
 
-    // No backend configured → fall back to the visitor's email client.
-    if (!formspreeId) {
+    // No Formspree ID → fall back to the visitor's email client.
+    if (!site.formspreeId) {
       const subject = encodeURIComponent(`Portfolio enquiry from ${name}`);
       const body = encodeURIComponent(`${message}\n\n— ${name} (${email})`);
       window.location.href = `mailto:${site.email}?subject=${subject}&body=${body}`;
@@ -49,7 +47,7 @@ export function ContactForm() {
 
     setStatus("sending");
     try {
-      const res = await fetch(`https://formspree.io/f/${formspreeId}`, {
+      const res = await fetch(`https://formspree.io/f/${site.formspreeId}`, {
         method: "POST",
         headers: { "Content-Type": "application/json", Accept: "application/json" },
         body: JSON.stringify({ name, email, message }),
