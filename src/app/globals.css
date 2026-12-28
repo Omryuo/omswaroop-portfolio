@@ -178,3 +178,123 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .graph-dot { animation: none; }
 }
+
+/* ---- certifications ---- */
+.cert-guilloche {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    repeating-radial-gradient(circle at 100% 0, transparent 0 11px, rgba(185, 133, 255, 0.07) 11px 12px),
+    repeating-radial-gradient(circle at 78% -12%, transparent 0 11px, rgba(255, 90, 114, 0.05) 11px 12px);
+  -webkit-mask-image: radial-gradient(ellipse 75% 85% at 100% 0, #000, transparent 75%);
+  mask-image: radial-gradient(ellipse 75% 85% at 100% 0, #000, transparent 75%);
+}
+.cert-icon-spin { animation: certSpin 6s linear infinite; }
+.cert-progress { animation: certProgress 2.2s ease-in-out infinite; }
+@keyframes certSpin {
+  to { transform: rotate(360deg); }
+}
+@keyframes certProgress {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(300%); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cert-icon-spin,
+  .cert-progress { animation: none; }
+}
+
+/* ---- interaction feedback: every link and button ---- */
+@layer base {
+  a,
+  button {
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+  }
+  button { cursor: pointer; }
+  button:disabled { cursor: not-allowed; }
+  :is(a, button):focus-visible {
+    outline: 2px solid var(--color-violet-bright);
+    outline-offset: 3px;
+  }
+  :is(a, button):not(:disabled):active { opacity: 0.7; }
+}
+
+@layer components {
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border: 1px solid transparent;
+    border-radius: 0.5rem;
+    padding: 0.75rem 1.5rem;
+    font-family: var(--font-mono);
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+    letter-spacing: 0.025em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    user-select: none;
+    transition-property: translate, scale, background-color, border-color, color, box-shadow, filter, opacity;
+    transition-duration: 0.15s;
+    transition-timing-function: cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  .btn:not(:disabled):active {
+    opacity: 1;
+    scale: 0.96;
+    transition-duration: 0.05s;
+  }
+  .btn:disabled { opacity: 0.6; }
+
+  .btn-sm {
+    padding: 0.5rem 1rem;
+    border-radius: 0.375rem;
+    font-size: 0.75rem;
+    line-height: 1rem;
+    letter-spacing: 0.05em;
+  }
+  .btn-icon {
+    padding: 0;
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: 9999px;
+  }
+
+  .btn-primary {
+    /* border-box, so the gradient does not repeat under the 1px border */
+    background: linear-gradient(to right, var(--color-crimson), var(--color-violet)) border-box;
+    color: #fff;
+    box-shadow: 0 8px 30px -10px rgba(255, 35, 66, 0.5);
+  }
+  .btn-primary:not(:disabled):active {
+    filter: brightness(0.88);
+    box-shadow: 0 2px 10px -4px rgba(255, 35, 66, 0.5);
+  }
+  .btn-outline { border-color: var(--color-line2); }
+  .btn-outline:not(:disabled):active { background-color: rgba(185, 133, 255, 0.14); }
+  .btn-ghost { color: var(--color-muted); }
+  .btn-ghost:not(:disabled):active { background-color: rgba(255, 255, 255, 0.1); }
+  .btn-danger {
+    border-color: rgba(255, 35, 66, 0.25);
+    background-color: var(--color-surface);
+    color: var(--color-crimson-bright);
+  }
+  .btn-danger:not(:disabled):active { background-color: rgba(255, 35, 66, 0.3); }
+
+  /* Touch screens keep :hover stuck after a tap, so only real pointers get it. */
+  @media (hover: hover) {
+    .btn-primary:not(:disabled):hover { translate: 0 -2px; filter: brightness(1.08); }
+    .btn-outline:not(:disabled):hover { border-color: var(--color-violet-bright); color: var(--color-violet-bright); }
+    .btn-ghost:not(:disabled):hover { background-color: rgba(255, 255, 255, 0.05); color: var(--color-ink); }
+    .btn-danger:not(:disabled):hover { background-color: rgba(255, 35, 66, 0.15); color: #fff; }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .btn,
+  .btn:not(:disabled):active,
+  .btn:not(:disabled):hover {
+    translate: none;
+    scale: none;
+  }
+}

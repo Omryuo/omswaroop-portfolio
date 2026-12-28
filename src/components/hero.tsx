@@ -33,7 +33,7 @@ export function Hero() {
           <div className="mt-9 flex flex-wrap gap-3">
             <a
               href="#projects"
-              className="group inline-flex items-center gap-2 rounded-md bg-gradient-to-r from-crimson to-violet px-6 py-3 font-mono text-sm uppercase tracking-wide text-white shadow-[0_8px_30px_-10px_rgba(255,35,66,.5)] transition-transform hover:-translate-y-0.5"
+              className="group btn btn-primary"
             >
               View projects
               <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
@@ -42,7 +42,7 @@ export function Hero() {
               href={site.resume}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-md border border-line2 px-6 py-3 font-mono text-sm uppercase tracking-wide transition-colors hover:border-violet-bright hover:text-violet-bright"
+              className="btn btn-outline"
             >
               Resume ↓
             </a>

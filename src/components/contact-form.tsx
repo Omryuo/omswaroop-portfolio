@@ -1,10 +1,18 @@
 "use client";
 
 import { useState } from "react";
-import { Send, Check, AlertCircle } from "lucide-react";
+import { Send, Check, AlertCircle, Mail } from "lucide-react";
 import { site } from "@/lib/site";
+import { Button } from "./button";
 
-type Status = "idle" | "submitting" | "success" | "error";
+// "sending" already shows the confirmation (optimistic); a failure brings the form back, still filled in.
+type Status = "idle" | "sending" | "sent" | "mail-app" | "error";
+
+const confirmation = {
+  sending: { title: "Thanks — message on its way.", note: "Sending…" },
+  sent: { title: "Thanks — message on its way.", note: "Delivered. I'll get back to you soon." },
+  "mail-app": { title: "Finish in your email app.", note: "Your message is drafted there — press send to deliver it." },
+};
 
 export function ContactForm() {
   const [name, setName] = useState("");
@@ -35,21 +43,22 @@ export function ContactForm() {
       const subject = encodeURIComponent(`Portfolio enquiry from ${name}`);
       const body = encodeURIComponent(`${message}\n\n— ${name} (${email})`);
       window.location.href = `mailto:${site.email}?subject=${subject}&body=${body}`;
-      setStatus("success");
+      setStatus("mail-app");
       return;
     }
 
+    setStatus("sending");
     try {
-      setStatus("submitting");
       const res = await fetch(`https://formspree.io/f/${formspreeId}`, {
         method: "POST",
         headers: { "Content-Type": "application/json", Accept: "application/json" },
         body: JSON.stringify({ name, email, message }),
+        // The visitor may leave once they see the confirmation; let the request finish anyway.
+        // Browsers cap keepalive bodies at 64 KB.
+        keepalive: message.length < 15_000,
       });
       if (!res.ok) throw new Error("Request failed");
-      setStatus("success");
-      setName("");
-      setEmail("");
+      setStatus("sent");
       setMessage("");
     } catch {
       setStatus("error");
@@ -57,14 +66,23 @@ export function ContactForm() {
     }
   };
 
-  if (status === "success") {
+  if (status === "sending" || status === "sent" || status === "mail-app") {
+    const { title, note } = confirmation[status];
     return (
-      <div className="flex flex-col items-center justify-center gap-3 rounded-xl border border-line bg-bg/50 p-10 text-center">
+      <div
+        role="status"
+        className="flex flex-col items-center justify-center gap-3 rounded-xl border border-line bg-bg/50 p-10 text-center"
+      >
         <span className="grid h-12 w-12 place-items-center rounded-full bg-gradient-to-br from-crimson to-violet text-white">
-          <Check className="h-6 w-6" />
+          {status === "mail-app" ? <Mail className="h-6 w-6" /> : <Check className="h-6 w-6" />}
         </span>
-        <p className="font-display text-lg font-semibold">Thanks — message on its way.</p>
-        <p className="font-mono text-xs text-dim">I&apos;ll get back to you soon.</p>
+        <p className="font-display text-lg font-semibold">{title}</p>
+        <p className="font-mono text-xs text-muted">{note}</p>
+        {status !== "sending" && (
+          <Button onClick={() => setStatus("idle")} className="btn btn-ghost btn-sm mt-2">
+            {status === "mail-app" ? "Back to form" : "Send another"}
+          </Button>
+        )}
       </div>
     );
   }
@@ -97,18 +115,14 @@ export function ContactForm() {
         aria-label="Your message"
       />
       {status === "error" && (
-        <div className="flex items-center gap-2 font-mono text-xs text-crimson-bright">
+        <div role="alert" className="flex items-center gap-2 font-mono text-xs text-crimson-bright">
           <AlertCircle className="h-3.5 w-3.5" /> {error}
         </div>
       )}
-      <button
-        type="submit"
-        disabled={status === "submitting"}
-        className="group inline-flex items-center justify-center gap-2 rounded-lg bg-gradient-to-r from-crimson to-violet px-6 py-3 font-mono text-sm uppercase tracking-wide text-white transition-transform hover:-translate-y-0.5 disabled:opacity-60"
-      >
-        {status === "submitting" ? "Sending…" : "Send message"}
-        <Send className="h-4 w-4" />
-      </button>
+      <Button type="submit" className="btn btn-primary">
+        Send message
+        <Send aria-hidden className="h-4 w-4" />
+      </Button>
     </form>
   );
 }

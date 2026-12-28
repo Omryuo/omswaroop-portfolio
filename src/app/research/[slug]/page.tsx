@@ -70,7 +70,7 @@ export default async function PublicationPage({ params }: { params: Promise<{ sl
               href={`https://doi.org/${r.doi}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 rounded-md border border-line2 px-4 py-2 font-mono text-xs uppercase tracking-wider transition-colors hover:border-violet-bright hover:text-violet-bright"
+              className="btn btn-outline btn-sm"
             >
               Read on IEEE Xplore (DOI) <ArrowUpRight className="h-3.5 w-3.5" />
             </a>
@@ -123,7 +123,7 @@ export default async function PublicationPage({ params }: { params: Promise<{ sl
           </p>
           <a
             href={`mailto:${site.email}`}
-            className="mt-5 inline-flex items-center gap-2 rounded-md bg-gradient-to-r from-crimson to-violet px-6 py-3 font-mono text-sm uppercase tracking-wide text-white transition-transform hover:-translate-y-0.5"
+            className="btn btn-primary mt-5"
           >
             Get in touch <ArrowRight className="h-4 w-4" />
           </a>

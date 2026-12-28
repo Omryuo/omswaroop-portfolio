@@ -1,3 +1,5 @@
+import { certifications } from "./certifications";
+
 export const site = {
   name: "Omswaroop T M",
   short: "Om",
@@ -58,5 +60,14 @@ export const personSchema = {
     "Vision Transformers",
     "Knowledge Distillation",
   ],
+  hasCredential: certifications.map((c) => ({
+    "@type": "EducationalOccupationalCredential",
+    name: `${c.issuer} Certified: ${c.name}`,
+    credentialCategory: "certification",
+    recognizedBy: { "@type": "Organization", name: c.issuer },
+    dateCreated: c.earned,
+    ...(c.expires && { expires: c.expires }),
+    url: c.verifyUrl,
+  })),
   sameAs: [site.github, site.linkedin],
 };

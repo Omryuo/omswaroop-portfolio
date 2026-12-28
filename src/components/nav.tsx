@@ -10,6 +10,7 @@ const links = [
   { label: "Experience", href: "/#experience" },
   { label: "Projects", href: "/projects" },
   { label: "Research", href: "/research" },
+  { label: "Certs", href: "/certifications" },
   { label: "Blog", href: "/blog" },
   { label: "Skills", href: "/#skills" },
 ];
@@ -37,7 +38,7 @@ export function Nav() {
           <span className="font-display text-sm font-semibold tracking-wide">{site.name}</span>
         </Link>
 
-        <div className="hidden items-center gap-8 md:flex">
+        <div className="hidden items-center gap-8 lg:flex">
           {links.map((l) => (
             <Link
               key={l.href}
@@ -57,19 +58,19 @@ export function Nav() {
           </a>
           <Link
             href="/#contact"
-            className="rounded-md border border-line2 px-4 py-2 font-mono text-xs uppercase tracking-wider transition-colors hover:border-crimson hover:text-crimson-bright"
+            className="btn btn-outline btn-sm"
           >
             Let&apos;s connect
           </Link>
         </div>
 
-        <button onClick={() => setOpen((v) => !v)} className="text-ink md:hidden" aria-label="Toggle menu">
+        <button onClick={() => setOpen((v) => !v)} className="btn btn-ghost btn-icon -mr-2 text-ink lg:hidden" aria-label="Toggle menu" aria-expanded={open}>
           {open ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
         </button>
       </nav>
 
       {open && (
-        <div className="border-t border-line bg-bg/95 backdrop-blur-xl md:hidden">
+        <div className="border-t border-line bg-bg/95 backdrop-blur-xl lg:hidden">
           <div className="flex flex-col px-6 py-1">
             {links.map((l) => (
               <Link

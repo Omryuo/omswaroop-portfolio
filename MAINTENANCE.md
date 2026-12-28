@@ -42,6 +42,7 @@ Almost every content change is a small edit to one of these:
 | Projects (cards + case-study pages) | `src/lib/data.ts` → `projects` |
 | Research / publications | `src/lib/data.ts` → `research` |
 | Skills | `src/lib/data.ts` → `skillGroups` |
+| Certifications (after a renewal, update `expires`) | `src/lib/certifications.ts` |
 | Timeline milestones | `src/components/timeline.tsx` → the `milestones` array (inline at the top) |
 | Name, role, email, social links, resume path | `src/lib/site.ts` |
 | Resume PDF | replace `public/Omswaroop_TM_Resume.pdf` (keep the filename) |
@@ -143,11 +144,13 @@ src/
     globals.css              Design tokens (@theme), animations
     projects/                /projects and /projects/[slug]
     research/                /research and /research/[slug]
+    certifications/          /certifications (the home page shows tiles linking here)
     blog/                    /blog, /blog/[slug], actions.ts (create/delete)
-  components/                Hero, timeline, cards, blog-manager, background, etc.
+  components/                Hero, timeline, cards, blog-manager, virtual-list, button, etc.
   content/blog/*.mdx         Blog posts
   lib/
     data.ts                  Projects, research, skills
+    certifications.ts        Certifications (shown in the order listed) and expiry logic
     site.ts                  Identity, links, site.url
     blog.ts                  Reads posts from disk
     og.tsx                   Dynamic OG image card
