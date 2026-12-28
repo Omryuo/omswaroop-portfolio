@@ -1,7 +1,7 @@
 # Omswaroop T M — Portfolio (Next.js)
 
 A dark, premium portfolio for cybersecurity + AI/ML security work. Built with
-Next.js 15 (App Router), React 19, TypeScript, Tailwind CSS v4, Framer Motion and Lucide.
+Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS v4, Framer Motion and Lucide.
 
 ## Run locally
 

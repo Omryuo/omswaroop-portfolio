@@ -1,7 +1,7 @@
 # Maintaining this portfolio
 
 A practical guide for updating the site after it's deployed. It's built with
-**Next.js 15 (App Router), React 19, TypeScript, Tailwind v4, Framer Motion**,
+**Next.js 16 (App Router), React 19, TypeScript, Tailwind v4, Framer Motion**,
 deployed on **Vercel**.
 
 ---
